@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Untuk Kiskee 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Nunito:wght@300;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#FFF6FB;
+      --card:#ffffff;
+      --accent:#ff6fa3;
+      --accent-2:#ffd1e8;
+      --text:#3b2a3a;
+      --glass: rgba(255,255,255,0.6);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Nunito,system-ui,Segoe UI,Arial; background: linear-gradient(180deg,var(--bg),#fff); color:var(--text)}
+    .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:32px}
+    .card{width:100%;max-width:920px;background:var(--card);border-radius:20px;padding:28px;box-shadow:0 10px 30px rgba(90,30,80,0.08);position:relative;overflow:hidden}
+    header{display:flex;gap:18px;align-items:center}
+    .logo{width:72px;height:72px;border-radius:18px;background:linear-gradient(135deg,var(--accent),#ff9ecf);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:24px;font-family:Parisienne,serif}
+    h1{margin:0;font-family:Parisienne,serif;font-size:42px}
+    p.lead{margin:6px 0 0;color:#5e4656}
+
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:20px;margin-top:22px}
+    .left{padding:18px}
+    .message{background:linear-gradient(180deg,var(--glass),rgba(255,255,255,0.85));padding:18px;border-radius:14px;min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px}
+    .typewriter{font-size:20px}
+    .hearts{position:absolute;right:-40px;top:-40px;pointer-events:none}
+
+    .right{display:flex;flex-direction:column;gap:14px;align-items:center}
+    .photo{width:320px;height:320px;border-radius:16px;background:linear-gradient(180deg,var(--accent-2),#fff);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+    .photo img{width:100%;height:100%;object-fit:cover}
+    .controls{width:100%;display:flex;gap:8px}
+    .btn{flex:1;padding:10px 12px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),#ff8fb2);color:white;font-weight:600;cursor:pointer}
+    .btn.alt{background:transparent;border:1px solid #ffd6e9;color:var(--accent)}
+
+    .footer{margin-top:16px;display:flex;gap:8px;align-items:center}
+    .small{font-size:13px;color:#765a6b}
+
+    /* floating hearts */
+    .heart{position:absolute;width:28px;height:28px;transform:translateY(0) scale(1);animation:floatUp 6s linear infinite;opacity:0.95}
+    @keyframes floatUp{0%{transform:translateY(0) scale(0.9);opacity:0.9}50%{transform:translateY(-40px) scale(1.05)}100%{transform:translateY(-160px) scale(0.8);opacity:0}}
+
+    /* mobile */
+    @media (max-width:800px){.grid{grid-template-columns:1fr;}.photo{width:100%;height:260px}}
+
+    /* confetti canvas */
+    #confettiCanvas{position:absolute;left:0;top:0;pointer-events:none}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" id="card">
+      <canvas id="confettiCanvas"></canvas>
+
+      <div class="hearts">
+        <svg class="heart" style="left:20px;top:20px" viewBox="0 0 24 24">
+          <path fill="#ff6fa3" d="M12 21s-7-4.35-9.31-6.64C-0.21 11.9 2.5 6.5 6.5 6.5 8.7 6.5 10 8 11 9.2 12 8 13.3 6.5 15.5 6.5c4 0 6.71 5.4 3.81 7.86C19 16.65 12 21 12 21z"/>
+        </svg>
+        <svg class="heart" style="left:70px;top:10px;animation-duration:7s" viewBox="0 0 24 24">
+          <path fill="#ff9ecf" d="M12 21s-7-4.35-9.31-6.64C-0.21 11.9 2.5 6.5 6.5 6.5 8.7 6.5 10 8 11 9.2 12 8 13.3 6.5 15.5 6.5c4 0 6.71 5.4 3.81 7.86C19 16.65 12 21 12 21z"/>
+        </svg>
+      </div>
+
+      <header>
+        <div class="logo">KQ</div>
+        <div>
+          <h1>Untuk Kiskee 💕</h1>
+          <p class="lead">Sebuah halaman kecil penuh canda, cinta, dan kejutan untukmu.</p>
+        </div>
+      </header>
+
+      <div class="grid">
+        <div class="left">
+          <div class="message">
+            <div class="typewriter" id="typer"></div>
+            <div class="small">Kamu selalu membuat hari terasa lebih ringan. Klik tombol "Surprise" untuk kejutan kecil ✨</div>
+            <div style="margin-top:8px">
+              <button class="btn" id="surpriseBtn">Surprise untuk Kiskee</button>
+              <button class="btn alt" id="playBtn" style="margin-left:8px">Putar Lagu</button>
+            </div>
+          </div>
+
+          <div class="footer">
+            <div class="small">Bikin oleh: <strong>Abbas</strong></div>
+            <div style="margin-left:auto" class="small">Tanggal: <strong id="date"></strong></div>
+          </div>
+        </div>
+
+        <div class="right">
+          <div class="photo" id="photoBox">
+            <img id="photo" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1200&auto=format&fit=crop&crop=faces" alt="Foto romantis"/>
+          </div>
+
+          <div style="width:100%" class="controls">
+            <label class="btn alt" style="flex:0.6;display:inline-flex;align-items:center;justify-content:center;cursor:pointer">
+              Upload Foto
+n              <input type="file" id="file" accept="image/*" style="display:none">
+            </label>
+            <button class="btn" id="downloadBtn" style="flex:0.4">Simpan Halaman</button>
+          </div>
+
+          <div class="small">Mau lagu? Klik "Putar Lagu" lalu pilih file audio di perangkatmu (opsional).</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <audio id="audio" controls style="display:none"></audio>
+
+  <script>
+    // Set date
+    document.getElementById('date').textContent = new Date().toLocaleDateString('id-ID', {day:'numeric',month:'long',year:'numeric'});
+
+    // Typewriter message that mentions Kiskee
+    const message = `Hai Kiskee!\n\nSetiap kali aku ingat senyummu, dunia terasa lebih hangat. Ini hanya halaman kecil buat ngingetin kamu kalau kamu selalu spesial buat aku. 😘`;
+    const typer = document.getElementById('typer');
+    let i = 0;
+    function typeStep(){
+      if(i<=message.length){
+        typer.innerText = message.slice(0,i).replace(/\n/g,'\n');
+        i++;
+        setTimeout(typeStep, 35);
+      }
+    }
+    typeStep();
+
+    // Surprise button: confetti + popup
+    const surpriseBtn = document.getElementById('surpriseBtn');
+    surpriseBtn.addEventListener('click', ()=>{
+      runConfetti();
+      showPopup();
+    });
+
+    // Play button: ask user to pick audio file
+    const playBtn = document.getElementById('playBtn');
+    const audio = document.getElementById('audio');
+    playBtn.addEventListener('click', ()=>{
+      const input = document.createElement('input');
+      input.type='file'; input.accept='audio/*';
+      input.onchange = e =>{
+        const file = e.target.files[0];
+        if(!file) return;
+        const url = URL.createObjectURL(file);
+        audio.src = url; audio.style.display='block'; audio.play();
+      }
+      input.click();
+    });
+
+    // Upload photo preview
+    const fileInput = document.getElementById('file');
+    const photo = document.getElementById('photo');
+    fileInput.addEventListener('change', (e)=>{
+      const f = e.target.files[0];
+      if(!f) return;
+      const url = URL.createObjectURL(f);
+      photo.src = url;
+    });
+
+    // Save page: create blob and download
+    document.getElementById('downloadBtn').addEventListener('click', ()=>{
+      const html = `<!doctype html>` + document.documentElement.outerHTML;
+      const blob = new Blob([html], {type:'text/html'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'untuk-kiskee.html';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    // Simple popup
+    function showPopup(){
+      const p = document.createElement('div');
+      p.style.position='fixed';p.style.left='50%';p.style.top='50%';p.style.transform='translate(-50%,-50%)';
+      p.style.background='linear-gradient(180deg,#fff, #fff0f7)';p.style.padding='18px';p.style.borderRadius='16px';
+      p.style.boxShadow='0 12px 30px rgba(90,30,80,0.12)';p.style.zIndex=9999;textAlign='center';
+      p.innerHTML = `<h3 style="margin:0 0 8px">Untukmu, Kiskee 💗</h3><div style="margin-bottom:12px">Makasih udah jadi alasan aku senyum setiap hari.</div><button id="closeP" style="padding:8px 12px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),#ff8fb2);color:white;cursor:pointer">Tutup</button>`;
+      document.body.appendChild(p);
+      document.getElementById('closeP').onclick = ()=>p.remove();
+    }
+
+    // Confetti implementation (lightweight)
+    function runConfetti(){
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width = window.innerWidth;
+      const H = canvas.height = window.innerHeight;
+      const pieces = [];
+      const count = 80;
+      for(let i=0;i<count;i++){
+        pieces.push({x:Math.random()*W,y:Math.random()*H-200, r:Math.random()*8+6, dx:(Math.random()-0.5)*4, dy:Math.random()*3+1, color: ['#ff6fa3','#ffd1e8','#ffb3d1','#ffc4e1'][Math.floor(Math.random()*4)] });
+      }
+      let t=0;
+      function frame(){
+        ctx.clearRect(0,0,W,H);
+        for(let p of pieces){
+          p.x += p.dx; p.y += p.dy + Math.sin((p.x+t)/20)*0.5;
+          ctx.beginPath(); ctx.fillStyle = p.color; ctx.fillRect(p.x,p.y,p.r,p.r*0.6);
+        }
+        t+=0.8;
+      }
+      const id = setInterval(frame, 16);
+      setTimeout(()=>{ clearInterval(id); ctx.clearRect(0,0,W,H); }, 3000);
+    }
+
+    // make canvas full size on resize
+    window.addEventListener('resize', ()=>{
+      const canvas = document.getElementById('confettiCanvas');
+      canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    });
+
+  </script>
+</body>
+</html>
